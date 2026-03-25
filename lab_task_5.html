@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Analyzer</title>
+
+    <style>
+        #result {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Text Analyzer</h2>
+
+<textarea id="text" rows="6" cols="50" placeholder="Enter text here..."></textarea>
+<br><br>
+
+<button onclick="analyze()">Analyze Text</button>
+
+<div id="result"></div>
+
+<script>
+function analyze() {
+    var text = document.getElementById("text").value;
+
+    
+    if (text.trim() === "") {
+        document.getElementById("result").innerHTML = "Please enter some text!";
+        return;
+    }
+
+    
+    var charCount = text.length;
+
+    var words = text.split(" ");
+    var count = 0;
+
+    
+    for (var i = 0; i < words.length; i++) {
+        if (words[i] !== "") {
+            count++;
+        }
+    }
+
+    
+    var reversed = text.split("").reverse().join("");
+
+    document.getElementById("result").innerHTML =
+        "Total Characters: " + charCount + "<br>" +
+        "Total Words: " + count + "<br>" +
+        "Reversed Text: " + reversed;
+}
+</script>
+
+</body>
+</html>
